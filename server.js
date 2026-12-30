@@ -29,3 +29,15 @@ app.get("/bedrock/status", (req, res) => {
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`DONUT CLIENT PRO running on port ${PORT}`);
 });
+app.post("/gameplay/ingest", (req, res) => {
+  const token = req.headers["x-ingest-token"];
+
+  if (token !== process.env.GAMEPLAY_INGEST_TOKEN) {
+    return res.status(401).json({ error: "Unauthorised" });
+  }
+
+  res.json({
+    status: "received",
+    message: "Gameplay data receiver is ready"
+  });
+});
