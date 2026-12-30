@@ -1,0 +1,12 @@
+{
+  "name": "donut-client-pro-engine",
+  "version": "1.0.0",
+  "description": "DONUT CLIENT PRO cloud engine",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
